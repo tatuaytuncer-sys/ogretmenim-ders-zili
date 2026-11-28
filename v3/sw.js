@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ders-zili-manual-auto-schedule-20261128';
+const CACHE_NAME = 'ders-zili-manual-auto-schedule-20261128b';
 const APP_SHELL = [
   './', './index.html', './manifest.webmanifest',
   './apple-touch-icon.png', './ogretmenim-icon.png', './icon-192.png', './icon-512.png'
@@ -28,7 +28,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const names = await caches.keys();
-    await Promise.all(names.filter(name => name.startsWith('ogretmenim-v3-') && name !== CACHE_NAME).map(name => caches.delete(name)));
+    await Promise.all(names.filter(name => (name.startsWith('ogretmenim-v3-') || name.startsWith('ders-zili-')) && name !== CACHE_NAME).map(name => caches.delete(name)));
     await self.clients.claim();
   })());
 });
