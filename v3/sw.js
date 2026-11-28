@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ders-zili-course-catalog-20261128';
+const CACHE_NAME = 'ders-zili-course-catalog-fix-20261128';
 const APP_SHELL = [
   './', './index.html', './manifest.webmanifest',
   './apple-touch-icon.png', './ogretmenim-icon.png', './icon-192.png', './icon-512.png'
