@@ -6,7 +6,7 @@ self.addEventListener('fetch',event=>{
  const req=event.request;
  if(req.method!=='GET'||new URL(req.url).origin!==self.location.origin)return;
  const u=new URL(req.url);
- if(!['/','/index.html','/manifest.webmanifest','/TATU_logo.svg'].includes(u.pathname))return;
+ if(req.mode!=='navigate'&&!u.pathname.endsWith('/manifest.webmanifest')&&!u.pathname.endsWith('/TATU_logo.svg'))return;
  if(req.mode==='navigate'||u.pathname.endsWith('index.html')){
   event.respondWith(fetch(req).then(res=>{const copy=res.clone();caches.open(CACHE).then(c=>c.put('./index.html',copy));return res;}).catch(()=>caches.match('./index.html')));
  }else{
