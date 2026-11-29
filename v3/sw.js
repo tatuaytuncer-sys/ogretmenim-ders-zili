@@ -1,7 +1,7 @@
-const CACHE_NAME = 'tatu-ogretmen-destek-20261205';
+const CACHE_NAME = 'tatu-v3-20261130-tatu3';
 const APP_SHELL = [
-  './', './index.html', './manifest.webmanifest',
-  './apple-touch-icon.png', './ogretmenim-icon.png', './icon-192.png', './icon-512.png'
+  './', './index.html', './manifest.webmanifest?v=20261130-tatu3',
+  './TATU_logo.svg?v=20261130-tatu3'
 ];
 const EXTERNAL_ASSETS = [
   'https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js',
@@ -28,7 +28,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const names = await caches.keys();
-    await Promise.all(names.filter(name => (name.startsWith('ogretmenim-v3-') || name.startsWith('ders-zili-')) && name !== CACHE_NAME).map(name => caches.delete(name)));
+    await Promise.all(names.filter(name => (name.startsWith('ogretmenim-v3-') || name.startsWith('ders-zili-') || name.startsWith('tatu-v3-')) && name !== CACHE_NAME).map(name => caches.delete(name)));
     await self.clients.claim();
   })());
 });
