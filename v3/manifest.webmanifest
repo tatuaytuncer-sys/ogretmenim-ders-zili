@@ -9,9 +9,9 @@
   "theme_color": "#14243a",
   "icons": [
     {
-      "src": "TATU_logo.svg?v=20261130-tatu4",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "TATU_icon.png?v=20261130-tatu6",
+      "sizes": "128x128",
+      "type": "image/png",
       "purpose": "any"
     }
   ]
