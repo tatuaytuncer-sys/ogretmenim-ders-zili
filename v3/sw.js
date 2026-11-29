@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tatu-cleaning-home-panel-20261129';
+const CACHE_NAME = 'tatu-button-feedback-20261129';
 const APP_SHELL = [
   './', './index.html', './manifest.webmanifest',
   './apple-touch-icon.png', './ogretmenim-icon.png', './icon-192.png', './icon-512.png'
