@@ -3,11 +3,16 @@
   "short_name": "TATU",
   "lang": "tr-TR",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#0d1726",
   "theme_color": "#14243a",
   "icons": [
-    {"src": "TATU_logo.svg?v=20261130-tatu2", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"},
-    {"src": "TATU_logo.svg?v=20261130-tatu2", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+    {
+      "src": "TATU_logo.svg?v=20261130-tatu3",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
   ]
 }
