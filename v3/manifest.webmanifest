@@ -1,6 +1,6 @@
 {
-  "name": "Tatu Öğretmen Takip ve Destek Sistemi",
-  "short_name": "Tatu Öğretmen",
+  "name": "TATU – Öğretmen Takip Destek Uygulaması",
+  "short_name": "TATU",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -8,21 +8,21 @@
   "theme_color": "#f6d2b5",
   "icons": [
     {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
+      "src": "TATU_logo.svg?v=20261130-tatu2",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
     },
     {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
+      "src": "TATU_logo.svg?v=20261130-tatu2",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
     },
     {
-      "src": "apple-touch-icon.png",
-      "sizes": "180x180",
-      "type": "image/png"
+      "src": "TATU_logo.svg?v=20261130-tatu2",
+      "sizes": "any",
+      "type": "image/svg+xml"
     }
   ]
 }
