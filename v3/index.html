@@ -226,10 +226,74 @@ main .section button.is-pressed{
   color:#1e4058!important;
 }
 
- .calc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:12px}.calc-key{min-height:58px;font-size:21px;font-weight:750;border-radius:12px}.calc-key[data-calc="="]{background:#1d7655;color:#fff}.calc-key[data-calc="AC"],.calc-key[data-calc="DEL"]{background:#e9eef2;color:#233b4b}@media(max-width:420px){.calc-key{min-height:54px}}\n</style></head><body><main>
-<header class="head"><div class="pill">Tatu · Öğretmen destek sistemi</div><h1>Ogretmenim Ders Zili - V3</h1><div class="clock" id="clock">--:--:--</div><div class="date" id="date"></div><div id="activeUsers" class="active-users"><span class="active-dot"></span> Aktif kullanıcı sayısı: giriş bekleniyor</div><p id="cloud" class="note">Yerel kayıt hazır · Google hesabıyla kişisel bulut eşitlemesi</p></header>
-<div class="panel hidden" id="installPanel" style="display:none!important">
-  <h3>📲 Tatu Öğretmen Takip Destek Uygulaması'ni cihazına kur</h3>
+ .calc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:12px}.calc-key{min-height:58px;font-size:21px;font-weight:750;border-radius:12px}.calc-key[data-calc="="]{background:#1d7655;color:#fff}.calc-key[data-calc="AC"],.calc-key[data-calc="DEL"]{background:#e9eef2;color:#233b4b}@media(max-width:420px){.calc-key{min-height:54px}}\n
+/* Çoklu cihaz uyumu: telefon, tablet ve masaüstü */
+html{min-width:320px;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{min-height:100vh;min-height:100dvh;overscroll-behavior-y:contain}
+main{width:min(100%,1440px);padding-left:clamp(0px,1.2vw,18px);padding-right:clamp(0px,1.2vw,18px)}
+button,.btn,.filelabel{min-height:42px}
+input,select,textarea{font-size:16px;min-height:44px}
+textarea{line-height:1.45}
+.tabs{scrollbar-width:thin;overscroll-behavior-x:contain}
+.tablewrap{max-width:100%;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.tablewrap table{min-width:640px}
+img,canvas,svg,video{max-width:100%;height:auto}
+@media (max-width:560px){
+  body{padding-left:10px;padding-right:10px}
+  main{padding-top:12px;padding-bottom:30px}
+  .panel{padding:12px;border-radius:13px}
+  .tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .tabs button{min-width:0;min-height:46px;font-size:13px;line-height:1.2}
+  .actions{align-items:stretch}
+  .actions button,.bulkbar button{min-height:44px}
+  .row{align-items:flex-start;flex-wrap:wrap}
+  .row>*{min-width:0}
+  .student-row{flex-wrap:wrap}
+  .student-row .attendance-status{flex:0 1 100%;max-width:none}
+  .desk{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .seat{overflow-wrap:anywhere}
+  .tablewrap table{min-width:680px}
+  .head h1{font-size:clamp(19px,5vw,23px)}
+  .clock{font-size:clamp(29px,8vw,36px)}
+}
+@media (min-width:561px) and (max-width:899px){
+  main{width:min(100%,900px);padding-left:14px;padding-right:14px}
+  .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:sticky;top:0;gap:8px}
+  .tabs button{white-space:normal;min-height:48px;line-height:1.2}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .panel{padding:16px}
+  .tablewrap table{min-width:720px}
+}
+@media (min-width:900px){
+  main{width:min(100%,1440px);padding-top:24px}
+  .head h1{font-size:30px}
+  .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;padding:10px;top:0}
+  .tabs button{white-space:normal;min-height:48px;line-height:1.2}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .panel{padding:18px;margin:14px 0}
+  .tablewrap table{min-width:760px}
+  .section .panel{overflow:visible}
+}
+@media (min-width:1200px){
+  .tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .panel{padding:20px}
+}
+@media (hover:none){
+  button:hover,.btn:hover{filter:none}
+  button,.btn{touch-action:manipulation}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+</style></head><body><main>
+<header class="head"><div class="pill">Öğretmenim Ders Zili · Çoklu cihaz desteği</div><h1>Ogretmenim Ders Zili - V3</h1><div class="clock" id="clock">--:--:--</div><div class="date" id="date"></div><div id="activeUsers" class="active-users"><span class="active-dot"></span> Aktif kullanıcı sayısı: giriş bekleniyor</div><p id="cloud" class="note">Yerel kayıt hazır · Google hesabıyla kişisel bulut eşitlemesi</p></header>
+<div class="panel" id="installPanel">
+  <h3>📲 Öğretmenim Ders Zili - V3 uygulamasını cihazına kur</h3>
   <p class="note">Aynı uygulamayı iPhone, Android telefon, Windows veya Mac bilgisayarda kullanabilirsiniz. Kurulum ücretsizdir; uygulama simgesinden açılır.</p>
   <button type="button" class="btn primary hidden" id="installApp">⬇️ Uygulamayı yükle</button>
   <div class="note" id="installHelp">
