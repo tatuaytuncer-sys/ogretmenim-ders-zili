@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tatu-blue-gold-buttons-20261129';
+const CACHE_NAME = 'tatu-vivid-inner-menu-20261129';
 const APP_SHELL = [
   './', './index.html', './manifest.webmanifest',
   './apple-touch-icon.png', './ogretmenim-icon.png', './icon-192.png', './icon-512.png'
