@@ -250,7 +250,7 @@ main .section button.is-pressed{
 <div class="panel" id="attendanceReports">
 <h3>Devam raporları</h3>
 <div class="grid"><div><label>Rapor ayı</label><input type="month" id="attendanceReportMonth"></div><div><label>Öğrenci raporu</label><select id="attendanceReportStudent"></select></div></div>
-<div class="actions"><button class="btn primary" type="button" onclick="renderAttendanceReports()">Raporu göster</button><button type="button" onclick="printAttendanceReport()">Raporu yazdır</button></div>
+<div class="actions"><button class="btn primary" type="button" onclick="renderAttendanceReports()">Raporu göster</button><button type="button" onclick="printAttendanceReport()">Raporu yazdır</button><button type="button" onclick="shareAttendanceReport()">WhatsApp ile paylaş</button></div>
 <div id="attendanceStudentReport"></div><div id="attendanceClassReport"></div>
 </div></div>
 <div class="panel"><h2>Haftalık araç-gereç kontrolü</h2><div class="grid"><div><label>Haftanın tarihi</label><input type="date" id="materialDate"></div><div><label>Sınıf</label><select id="materialClass"></select></div><div><label>Öğrenci</label><select id="materialStudent"></select></div></div><div id="materialChecks"></div><label>Diğer araç ve gereçler</label><input id="materialOther" placeholder="Örn. kumpas, pergel"><button class="btn primary" id="saveMaterials">Haftalık kontrolü kaydet</button><div id="materialReport"></div></div>
@@ -341,7 +341,21 @@ window.renderAttendanceReports=()=>{
  let rows=list.map(st=>{let r=attendanceMonthStats(st.id,month),c=r.counts,rate=r.total?Math.round(c.Geldi/r.total*100):0;return `<tr><td>${esc(st.no)}</td><td>${esc(st.name)} ${esc(st.surname)}</td><td>${c.Geldi}</td><td>${c.Gelmedi}</td><td>${c['Geç geldi']}</td><td>${c['Erken çıktı']}</td><td>${c.İzinli}</td><td>${rate}%</td></tr>`}).join('');
  $('attendanceClassReport').innerHTML=`<h4>Sınıfın aylık devam raporu · ${esc(data.classes.find(c=>c.id===cid)?.name||'')}</h4><p class="note">${esc(month)} ayındaki işaretlenmiş ders kayıtları esas alınır. Boş bırakılan yoklamalar hesaba katılmaz.</p><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><thead><tr><th>No</th><th>Öğrenci</th><th>Geldi</th><th>Gelmedi</th><th>Geç</th><th>Erken</th><th>İzinli</th><th>Devam %</th></tr></thead><tbody>${rows||'<tr><td colspan="8">Bu sınıfta öğrenci yok.</td></tr>'}</tbody></table></div>`;
 };
-window.printAttendanceReport=()=>window.print();
+window.printAttendanceReport=()=>{
+ let content=$('attendanceReports');if(!content)return;
+ let w=window.open('','_blank');
+ if(!w){alert('Yazdırma penceresi açılamadı. Safari açılır pencere iznini kontrol edin.');return}
+ let html=content.innerHTML;
+ w.document.open();w.document.write(`<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Aylık devam raporu</title><style>body{font:14px Arial,sans-serif;color:#17212b;margin:20px}h3,h4{margin:12px 0}p{margin:8px 0}.row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #ddd}table{width:100%;border-collapse:collapse;margin-top:10px}th,td{border:1px solid #999;padding:6px;text-align:left}th{background:#eee}.actions,input,select,button{display:none!important}@page{size:auto;margin:12mm}</style><h2>Öğretmenim Ders Zili – Devam Raporu</h2>${html}</html>`);
+ w.document.close();w.onload=()=>{w.focus();w.print()};
+};
+window.shareAttendanceReport=()=>{
+ let student=$('attendanceStudentReport')?.innerText||'',whole=$('attendanceClassReport')?.innerText||'';
+ let month=$('attendanceReportMonth')?.value||'',className=data.classes.find(c=>c.id===$('trackClass')?.value)?.name||'';
+ let message='ÖĞRETMENİM DERS ZİLİ – DEVAM RAPORU\\nSınıf: '+className+'\\nAy: '+month+'\\n\\n'+student+'\\n\\n'+whole;
+ if(!student.trim()&&!whole.trim())return alert('Önce raporu görüntüleyin.');
+ window.open('https://wa.me/?text='+encodeURIComponent(message),'_blank');
+};
 function getAttendanceStatus(day,id,period){let rec=day?.[id];if(typeof rec==='string')return rec;return rec?.[String(period)]||rec?.all||''}
 function setAttendanceRecord(day,id,period,status){let old=day[id];if(typeof old==='string')day[id]={all:old};else if(!old||typeof old!=='object')day[id]={};if(status)day[id][String(period)]=status;else delete day[id][String(period)]}
 window.filterAttendanceRows=()=>{let q=($('attendanceSearch')?.value||'').trim().toLocaleLowerCase('tr-TR');document.querySelectorAll('.attendance-row').forEach(row=>{row.classList.toggle('hidden',!!q&&!row.dataset.search.includes(q))});updateAttendanceSelectedCount()};
