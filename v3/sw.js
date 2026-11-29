@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ders-zili-complete-tools-20261201';
+const CACHE_NAME = 'ogretmenim-v3-name-20261201';
 const APP_SHELL = [
   './', './index.html', './manifest.webmanifest',
   './apple-touch-icon.png', './ogretmenim-icon.png', './icon-192.png', './icon-512.png'
