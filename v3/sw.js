@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ogretmenim-v3-multidevice-20261202';
+const CACHE_NAME = 'ogretmenim-v3-final-brand-20261203';
 const APP_SHELL = [
   './', './index.html', './manifest.webmanifest',
   './apple-touch-icon.png', './ogretmenim-icon.png', './icon-192.png', './icon-512.png'
