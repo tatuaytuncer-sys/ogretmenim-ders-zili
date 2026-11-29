@@ -145,6 +145,21 @@ main .section button.is-pressed{
   background:#9bcde0!important;
   color:#23475b!important;
 }
+
+/* Kart içindeki düğmelerin yazı kontrastını koru */
+#classList .place-card button,
+#classList .place-card button:not(.danger){
+  background:#28527a!important;
+  color:#ffffff!important;
+  border:1px solid #1e4265!important;
+  box-shadow:0 3px 0 #193954!important;
+}
+#classList .place-card button.danger{
+  background:#a94450!important;
+  color:#ffffff!important;
+  border:1px solid #853641!important;
+  box-shadow:0 3px 0 #71303a!important;
+}
 </style></head><body><main>
 <header class="head"><div class="pill">Tatu · Öğretmen destek sistemi</div><h1>Tatu Öğretmen Takip Destek Uygulaması</h1><div class="clock" id="clock">--:--:--</div><div class="date" id="date"></div><div id="activeUsers" class="active-users"><span class="active-dot"></span> Aktif kullanıcı sayısı: giriş bekleniyor</div><p id="cloud" class="note">Yerel kayıt hazır · Google hesabıyla kişisel bulut eşitlemesi</p></header>
 <div class="panel hidden" id="installPanel" style="display:none!important">
