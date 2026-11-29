@@ -27,6 +27,17 @@ th{background:#f0d1b8;color:#493526}
 .btn.active{outline:3px solid #e8bd50}
 .btn:active,button:active,.btn.is-pressed,button.is-pressed{filter:brightness(1.12);box-shadow:0 0 0 3px #e8bd5077,0 4px 12px #72501c33}
 .btn.tap-flash,button.tap-flash{animation:buttonTapFeedback .32s ease}
+
+/* İç menüler ve işlem düğmeleri: canlı ama uyumlu renkler */
+.tabs{background:#f4cda9;border:1px solid #dfb48e;border-radius:14px;padding:7px;box-shadow:0 3px 12px #80512b18}
+.tabs button{background:#37658d;color:#fff;border:1px solid #28527a;box-shadow:0 2px 0 #1e4265}
+.tabs button.active{background:#e8bd50;color:#263447;border:1px solid #c99b2f;box-shadow:0 2px 0 #ad8125,0 0 0 2px #fff4d6}
+.actions button{background:#37658d;color:#fff;border:1px solid #28527a;box-shadow:0 2px 0 #1e4265}
+.actions button.primary,.actions .btn.primary{background:#e8bd50;color:#263447;border-color:#c99b2f;box-shadow:0 2px 0 #ad8125}
+input[type=checkbox]{accent-color:#d7a52e}
+.filelabel{background:#37658d;color:#fff;border:1px solid #28527a;box-shadow:0 2px 0 #1e4265}
+.panel h2,.panel h3,.panel h4{color:#315b7d}
+.pill{border:1px solid #dfb48e}
 </style></head><body><main>
 <header class="head"><div class="pill">Tatu · Öğretmen destek sistemi</div><h1>Tatu Öğretmen Takip Destek Uygulaması</h1><div class="clock" id="clock">--:--:--</div><div class="date" id="date"></div><div id="activeUsers" class="active-users"><span class="active-dot"></span> Aktif kullanıcı sayısı: giriş bekleniyor</div><p id="cloud" class="note">Yerel kayıt hazır · Google hesabıyla kişisel bulut eşitlemesi</p></header>
 <div class="panel hidden" id="installPanel" style="display:none!important">
