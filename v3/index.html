@@ -75,6 +75,23 @@ main .section button.is-pressed{
   filter:brightness(1.06);
   box-shadow:0 0 0 3px #8fd3a777,0 2px 0 #78b98f!important;
 }
+
+/* Atölye/sınıf listesinde açılan alt kartların koyu zeminini açık yeşile çevir */
+.place-card.atolye,
+.bench.place-card.atolye{
+  background:#d8f0df!important;
+  border-color:#91cda2!important;
+  color:#244b35!important;
+}
+.place-card.atolye .row,
+.place-card.atolye b,
+.place-card.atolye small{
+  color:#315b40!important;
+}
+.place-tag.atolye{
+  background:#a9dcb8!important;
+  color:#244b35!important;
+}
 </style></head><body><main>
 <header class="head"><div class="pill">Tatu · Öğretmen destek sistemi</div><h1>Tatu Öğretmen Takip Destek Uygulaması</h1><div class="clock" id="clock">--:--:--</div><div class="date" id="date"></div><div id="activeUsers" class="active-users"><span class="active-dot"></span> Aktif kullanıcı sayısı: giriş bekleniyor</div><p id="cloud" class="note">Yerel kayıt hazır · Google hesabıyla kişisel bulut eşitlemesi</p></header>
 <div class="panel hidden" id="installPanel" style="display:none!important">
