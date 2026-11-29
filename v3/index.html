@@ -174,6 +174,58 @@ main .section button.is-pressed{
   opacity:1!important;
   filter:none!important;
 }
+
+/* Haftalık ders kartları: açık pastel tonlar, koyu yazı; işlem düğmeleri korunur */
+#week .lesson-cell{
+  background:#dcecf5!important;
+  background-color:#dcecf5!important;
+  color:#23475b!important;
+  border:1px solid #a8c9dc!important;
+  border-left:5px solid #78b6d2!important;
+}
+#week .lesson-cell.derslik{
+  background:#dcecf5!important;
+  background-color:#dcecf5!important;
+  border-left-color:#68a9d8!important;
+}
+#week .lesson-cell.atolye{
+  background:#f7e8cc!important;
+  background-color:#f7e8cc!important;
+  border-left-color:#d9aa5b!important;
+}
+#week .lesson-cell.laboratuvar{
+  background:#e9e2f5!important;
+  background-color:#e9e2f5!important;
+  border-left-color:#aa91d4!important;
+}
+#week .lesson-cell.diger{
+  background:#dcefe5!important;
+  background-color:#dcefe5!important;
+  border-left-color:#79bd98!important;
+}
+#week .lesson-cell b,
+#week .lesson-cell strong{
+  color:#23475b!important;
+}
+#week .lesson-cell small{
+  color:#587080!important;
+}
+#week .lesson-cell.past{
+  background:#e8edf0!important;
+  background-color:#e8edf0!important;
+  color:#53636d!important;
+}
+#week .lesson-cell.current{
+  background:#c8e2f2!important;
+  background-color:#c8e2f2!important;
+  border:2px solid #5798c7!important;
+  color:#1e4058!important;
+}
+#week .lesson-cell.current b,
+#week .lesson-cell.current strong{
+  color:#1e4058!important;
+}
+
 </style></head><body><main>
 <header class="head"><div class="pill">Tatu · Öğretmen destek sistemi</div><h1>Tatu Öğretmen Takip Destek Uygulaması</h1><div class="clock" id="clock">--:--:--</div><div class="date" id="date"></div><div id="activeUsers" class="active-users"><span class="active-dot"></span> Aktif kullanıcı sayısı: giriş bekleniyor</div><p id="cloud" class="note">Yerel kayıt hazır · Google hesabıyla kişisel bulut eşitlemesi</p></header>
 <div class="panel hidden" id="installPanel" style="display:none!important">
