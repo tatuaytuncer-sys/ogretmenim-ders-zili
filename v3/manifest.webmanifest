@@ -1,6 +1,6 @@
 {
-  "name": "Ogretmenim Ders Zili - V3",
-  "short_name": "Ders Zili V3",
+  "name": "Tatu Öğretmen Takip ve Destek Sistemi",
+  "short_name": "Tatu Öğretmen",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
