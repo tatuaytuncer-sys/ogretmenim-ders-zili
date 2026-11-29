@@ -732,36 +732,7 @@ load();initFirebase();window.addEventListener('online',()=>{if(uid)cloudSave();$
 </script>
 <script>
 // PWA kurulumu: Chrome ve Edge'in yerel uygulama yükleme penceresini kullanır.
-let deferredInstallPrompt = null;
-const installButton = document.getElementById('installApp');
-const installHelp = document.getElementById('installHelp');
-const installedHelp = document.getElementById('installedHelp');
-const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-if (isStandalone) {
-  installedHelp.classList.remove('hidden');
-  installHelp.classList.add('hidden');
-  installButton.classList.add('hidden');
-}
-window.addEventListener('beforeinstallprompt', event => {
-  event.preventDefault();
-  deferredInstallPrompt = event;
-  installButton.classList.remove('hidden');
-});
-installButton.addEventListener('click', async () => {
-  if (!deferredInstallPrompt) return;
-  deferredInstallPrompt.prompt();
-  const choice = await deferredInstallPrompt.userChoice;
-  deferredInstallPrompt = null;
-  installButton.classList.add('hidden');
-  if (choice && choice.outcome === 'accepted') {
-    installHelp.textContent = 'Kurulum başlatıldı. İşlem tamamlandığında uygulamayı masaüstünden açabilirsiniz.';
-  }
-});
-window.addEventListener('appinstalled', () => {
-  installButton.classList.add('hidden');
-  installHelp.classList.add('hidden');
-  installedHelp.classList.remove('hidden');
-});
+// Kurulum yönergeleri ve uygulama içi kurulum penceresi gösterilmez.
 // PWA: uygulama kabuğunu çevrimdışı açılabilir tutar; Firebase verileri çevrimiçi eşitlenir.
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=20261130-tatu6').catch(err => console.warn('Service worker kaydı yapılamadı:', err)); });
