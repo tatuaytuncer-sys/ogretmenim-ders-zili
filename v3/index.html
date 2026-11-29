@@ -250,7 +250,7 @@ main .section button.is-pressed{
 <div class="panel" id="attendanceReports">
 <h3>Devam raporları</h3>
 <div class="grid"><div><label>Rapor ayı</label><input type="month" id="attendanceReportMonth"></div><div><label>Öğrenci raporu</label><select id="attendanceReportStudent"></select></div></div>
-<div class="actions"><button class="btn primary" type="button" onclick="renderAttendanceReports()">Raporu göster</button><button type="button" onclick="printAttendanceReport()">Raporu yazdır</button><button type="button" onclick="shareAttendanceReport()">WhatsApp ile paylaş</button></div>
+<div class="actions"><button class="btn primary" type="button" onclick="renderAttendanceReports()">Raporu göster</button><button type="button" onclick="printAttendanceReport()">Raporu yazdır</button><button type="button" onclick="shareAttendanceReport()">WhatsApp ile paylaş</button><button class="btn primary" type="button" onclick="exportAttendanceExcel()">Excel'e aktar</button></div>
 <div id="attendanceStudentReport"></div><div id="attendanceClassReport"></div>
 </div></div>
 <div class="panel"><h2>Haftalık araç-gereç kontrolü</h2><div class="grid"><div><label>Haftanın tarihi</label><input type="date" id="materialDate"></div><div><label>Sınıf</label><select id="materialClass"></select></div><div><label>Öğrenci</label><select id="materialStudent"></select></div></div><div id="materialChecks"></div><label>Diğer araç ve gereçler</label><input id="materialOther" placeholder="Örn. kumpas, pergel"><button class="btn primary" id="saveMaterials">Haftalık kontrolü kaydet</button><div id="materialReport"></div></div>
@@ -348,6 +348,34 @@ window.printAttendanceReport=()=>{
  let html=content.innerHTML;
  w.document.open();w.document.write(`<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Aylık devam raporu</title><style>body{font:14px Arial,sans-serif;color:#17212b;margin:20px}h3,h4{margin:12px 0}p{margin:8px 0}.row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #ddd}table{width:100%;border-collapse:collapse;margin-top:10px}th,td{border:1px solid #999;padding:6px;text-align:left}th{background:#eee}.actions,input,select,button{display:none!important}@page{size:auto;margin:12mm}</style><h2>Öğretmenim Ders Zili – Devam Raporu</h2>${html}</html>`);
  w.document.close();w.onload=()=>{w.focus();w.print()};
+};
+
+window.exportAttendanceExcel=()=>{
+ if(typeof XLSX==='undefined')return alert('Excel aracı yüklenemedi. İnternet bağlantısını kontrol edip tekrar deneyin.');
+ let cid=$('trackClass')?.value||'',month=$('attendanceReportMonth')?.value||isoToday().slice(0,7);
+ let cls=data.classes.find(c=>c.id===cid),list=studentsFor(cid);
+ if(!cls)return alert('Önce sınıf seçin.');
+ let selected=$('attendanceReportStudent')?.value,student=list.find(st=>st.id===selected)||list[0];
+ let summary=[['Öğrenci No','Ad','Soyad','Geldi','Gelmedi','Geç geldi','Erken çıktı','İzinli','İşaretlenen ders','Devam oranı (%)']];
+ let detail=[['Tarih','Sınıf','Öğrenci No','Ad','Soyad','Ders saati','Durum']];
+ for(let st of list){
+  let r=attendanceMonthStats(st.id,month),c=r.counts,rate=r.total?Math.round(c.Geldi/r.total*100):0;
+  summary.push([st.no,st.name,st.surname,c.Geldi,c.Gelmedi,c['Geç geldi'],c['Erken çıktı'],c.İzinli,r.total,rate]);
+  for(let rec of r.records)detail.push([rec.date,cls.name,st.no,st.name,st.surname,rec.period,rec.status]);
+ }
+ let studentRows=[['Sınıf',cls.name],['Rapor ayı',month],['Öğrenci No',student?.no||''],['Ad Soyad',student?(student.name+' '+student.surname):'']];
+ if(student){
+  let r=attendanceMonthStats(student.id,month),c=r.counts;
+  studentRows.push(['Geldi',c.Geldi],['Gelmedi',c.Gelmedi],['Geç geldi',c['Geç geldi']],['Erken çıktı',c['Erken çıktı']],['İzinli',c.İzinli],['İşaretlenen ders',r.total],['Devam oranı (%)',r.total?Math.round(c.Geldi/r.total*100):0]);
+  studentRows.push([],['Tarih','Ders','Durum']);
+  for(let rec of r.records.sort((a,b)=>a.date.localeCompare(b.date)||a.period-b.period))studentRows.push([rec.date,rec.period,rec.status]);
+ }
+ let wb=XLSX.utils.book_new();
+ let ws1=XLSX.utils.aoa_to_sheet(studentRows);ws1['!cols']=[{wch:22},{wch:25},{wch:22}];XLSX.utils.book_append_sheet(wb,ws1,'Ogrenci Raporu');
+ let ws2=XLSX.utils.aoa_to_sheet([['Sınıf',cls.name],['Rapor ayı',month],[],...summary]);ws2['!cols']=[{wch:16},{wch:18},{wch:18},{wch:10},{wch:10},{wch:12},{wch:13},{wch:10},{wch:17},{wch:16}];XLSX.utils.book_append_sheet(wb,ws2,'Sinif Raporu');
+ let ws3=XLSX.utils.aoa_to_sheet(detail);ws3['!cols']=[{wch:14},{wch:20},{wch:12},{wch:18},{wch:18},{wch:12},{wch:16}];XLSX.utils.book_append_sheet(wb,ws3,'Ders Kayitlari');
+ let safe=(cls.name||'Sinif').replace(/[^a-z0-9_-]/gi,'_');
+ XLSX.writeFile(wb,'Devam_Raporu_'+safe+'_'+month+'.xlsx');
 };
 window.shareAttendanceReport=()=>{
  let student=$('attendanceStudentReport')?.innerText||'',whole=$('attendanceClassReport')?.innerText||'';
