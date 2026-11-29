@@ -567,17 +567,17 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
 // Hesap makinesi: güvenli dört işlem çözümleyicisi
 let calcExpression='';
 function calculateExpression(expr){
- let tokens=expr.match(/(?:\\d+(?:\\.\\d*)?|\\.\\d+)|[+\\-*/]/g)||[];
- if(tokens.join('')!==expr.replace(/\\s/g,''))throw new Error('Geçersiz işlem');
+ let tokens=expr.match(/(?:\d+(?:\.\d*)?|\.\d+)|[+\-*/]/g)||[];
+ if(tokens.join('')!==expr.replace(/\s/g,''))throw new Error('Geçersiz işlem');
  let values=[],ops=[],prec={'+':1,'-':1,'*':2,'/':2},expectNumber=true;
  for(let i=0;i<tokens.length;i++){
   let t=tokens[i];
   if(expectNumber){
    if(t==='-'){
-    let next=tokens[++i];if(!next||!/^\\d/.test(next)&&next[0]!=='.')throw new Error('Sayı eksik');
+    let next=tokens[++i];if(!next||(!/^\d/.test(next)&&next[0]!=='.'))throw new Error('Sayı eksik');
     values.push(-Number(next));expectNumber=false;continue;
    }
-   if(!/^\\d/.test(t)&&t[0]!=='.')throw new Error('İşlem sırası hatalı');
+   if(!/^\d/.test(t)&&t[0]!=='.')throw new Error('İşlem sırası hatalı');
    values.push(Number(t));expectNumber=false;continue;
   }
   if(!Object.prototype.hasOwnProperty.call(prec,t))throw new Error('İşlem sırası hatalı');
