@@ -290,7 +290,7 @@ img,canvas,svg,video{max-width:100%;height:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
-.brand-subtitle{font-weight:700;color:#dbe8f7;margin:0 0 8px;font-size:16px}</style><link rel="icon" type="image/png" href="TATU_icon.png?v=20261130-tatu6"></head><body><main>
+.brand-subtitle{font-weight:700;color:#315b7d;margin:0 0 8px;font-size:16px}</style><link rel="icon" type="image/png" href="TATU_icon.png?v=20261130-tatu6"></head><body><main>
 <header class="head"><div class="pill">TATU · Öğretmen takip ve destek</div><h1>TATU</h1><div class="brand-subtitle">Öğretmen Takip Destek Uygulaması</div><div class="clock" id="clock">--:--:--</div><div class="date" id="date"></div><div id="activeUsers" class="active-users"><span class="active-dot"></span> Aktif kullanıcı sayısı: giriş bekleniyor</div><p id="cloud" class="note">Yerel kayıt hazır · Google hesabıyla kişisel bulut eşitlemesi</p></header>
 <div class="panel hidden" id="installPanel" style="display:none!important"></div>
 <nav class="tabs"><button data-tab="home" class="active">Ana sayfa</button><button data-tab="program">Ders programı</button><button data-tab="import">Program aktar</button><button data-tab="classes">Sınıflar</button><button data-tab="students">Öğrenciler</button><button data-tab="tracking">Öğrenci takip</button><button data-tab="room">Oturma düzeni</button><button data-tab="workshop">Atölye</button><button data-tab="settings">Ayarlar</button><button data-tab="calculator">Hesap makinesi</button></nav>
@@ -448,7 +448,7 @@ window.exportAttendanceExcel=()=>{
 window.shareAttendanceReport=()=>{
  let student=$('attendanceStudentReport')?.innerText||'',whole=$('attendanceClassReport')?.innerText||'';
  let month=$('attendanceReportMonth')?.value||'',className=data.classes.find(c=>c.id===$('trackClass')?.value)?.name||'';
- let message='ÖĞRETMENİM DERS ZİLİ – DEVAM RAPORU\\nSınıf: '+className+'\\nAy: '+month+'\\n\\n'+student+'\\n\\n'+whole;
+ let message='TATU – ÖĞRETMEN TAKİP DESTEK UYGULAMASI – DEVAM RAPORU\nSınıf: '+className+'\nAy: '+month+'\n\n'+student+'\n\n'+whole;
  if(!student.trim()&&!whole.trim())return alert('Önce raporu görüntüleyin.');
  window.open('https://wa.me/?text='+encodeURIComponent(message),'_blank');
 };
