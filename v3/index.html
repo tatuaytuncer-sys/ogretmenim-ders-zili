@@ -57,6 +57,24 @@ input[type=checkbox]{accent-color:#d7a52e}
   filter:brightness(1.08);
   box-shadow:0 0 0 3px #e8bd5077,0 2px 0 #ad8125!important;
 }
+
+/* İçerik alanlarındaki alt işlem düğmeleri: açık yeşil */
+main .section button:not(.danger){
+  background:#b9e6c8!important;
+  color:#244b35!important;
+  border:1px solid #83c99d!important;
+  box-shadow:0 3px 0 #78b98f!important;
+}
+main .section button.primary:not(.danger){
+  background:#a8ddb9!important;
+  color:#204631!important;
+  border-color:#78bd91!important;
+}
+main .section button:active,
+main .section button.is-pressed{
+  filter:brightness(1.06);
+  box-shadow:0 0 0 3px #8fd3a777,0 2px 0 #78b98f!important;
+}
 </style></head><body><main>
 <header class="head"><div class="pill">Tatu · Öğretmen destek sistemi</div><h1>Tatu Öğretmen Takip Destek Uygulaması</h1><div class="clock" id="clock">--:--:--</div><div class="date" id="date"></div><div id="activeUsers" class="active-users"><span class="active-dot"></span> Aktif kullanıcı sayısı: giriş bekleniyor</div><p id="cloud" class="note">Yerel kayıt hazır · Google hesabıyla kişisel bulut eşitlemesi</p></header>
 <div class="panel hidden" id="installPanel" style="display:none!important">
