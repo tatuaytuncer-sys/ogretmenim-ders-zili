@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ders-zili-desktop-install-20261129';
+const CACHE_NAME = 'ders-zili-all-devices-install-20261129';
 const APP_SHELL = [
   './', './index.html', './manifest.webmanifest',
   './apple-touch-icon.png', './ogretmenim-icon.png', './icon-192.png', './icon-512.png'
