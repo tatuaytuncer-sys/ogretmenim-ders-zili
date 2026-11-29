@@ -1,10 +1,299 @@
 <!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14243a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TATU">
 <meta name="apple-touch-fullscreen" content="yes">
-<meta name="mobile-web-app-capable" content="yes"><title>TATU – Öğretmen Takip Destek Uygulaması</title><link rel="manifest" href="manifest.webmanifest?v=20261130-tatu4"><link rel="apple-touch-icon" href="TATU_logo.svg?v=20261130-tatu4"><style>
+<meta name="mobile-web-app-capable" content="yes"><title>TATU – Öğretmen Takip Destek Uygulaması</title><link rel="manifest" href="manifest.webmanifest?v=20261130-tatu5"><link rel="apple-touch-icon" href="TATU_logo.svg?v=20261130-tatu5"><style>
 :root{color-scheme:dark;--bg:#0b1421;--panel:#17263a;--line:#30435b;--muted:#a9b8ca;--accent:#54d6a1;--blue:#68a9ff;--danger:#ff7777}*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#14243a,#0b1421 70%);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f4f7fb;padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom)}main{max-width:900px;margin:auto;padding:20px 0 48px}.head{text-align:center}.head h1{margin:8px 0 4px;font-size:25px}.muted,small{color:var(--muted)}.clock{font-size:36px;font-weight:800;margin:12px 0 0}.date{color:var(--muted)}.panel{background:#17263aee;border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}.tabs{display:flex;gap:7px;overflow:auto;padding:4px 0 10px;position:sticky;top:0;background:#101d2c;z-index:5}.tabs button{white-space:nowrap}.btn,button{border:0;border-radius:10px;padding:11px 13px;background:#29415f;color:white;font-weight:650;font-size:14px;cursor:pointer}.btn.primary{background:#16865f}.btn.secondary{background:#29415f}.btn.danger{background:#853c48}.btn.active{outline:2px solid var(--accent)}input,select,textarea{width:100%;background:#0d1928;color:#f4f7fb;border:1px solid #405570;border-radius:9px;padding:11px;font:inherit;margin:4px 0 10px}label{display:block;color:#c4d0de;font-size:13px;margin-top:6px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #30435b}.row:last-child{border:0}.pill{display:inline-block;border-radius:99px;background:#263f59;padding:4px 9px;font-size:12px;color:#d9e7f6}.absent{background:#702d38!important;border-color:#ff7777!important;color:#fff}.absence-tag{display:block;margin:4px auto;padding:3px 6px;border-radius:6px;background:#a83242;color:#fff;font-weight:700;font-size:10px;letter-spacing:.3px}.present{background:#174c40!important;border-color:#54d6a1!important}.lesson-cell{background:#263f59;color:#f4f7fb;border-radius:6px}.lesson-cell.current{background:#294b70;border:2px solid #68a9ff}.lesson-cell.past{background:#172b40;color:#c4d0de}.lesson-cell b,.lesson-cell strong{color:#fff}.good{color:var(--accent)}.warn{color:#ffd27b}.hidden{display:none!important}.desk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.seat{border:1px solid #405570;border-radius:8px;padding:6px;text-align:center;min-height:54px;font-size:11px;background:#102033}.bench{border:1px solid #405570;border-radius:14px;padding:9px;text-align:center}.benchgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.seat input{padding:5px;font-size:11px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}td,th{border:1px solid #405570;padding:6px;text-align:left}th{background:#203750}.note{font-size:12px;color:var(--muted);line-height:1.5}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{padding:8px 10px}.section{display:none}.section.show{display:block}.filelabel{display:inline-block;background:#29415f;border-radius:10px;padding:10px;margin:4px 3px;font-size:13px}.filelabel input{display:none}@media(max-width:560px){.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));position:sticky}.tabs button{white-space:normal;min-height:42px}.grid{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}.benchgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.benchgrid .seat:nth-child(1),.benchgrid .seat:nth-child(6){grid-column:auto}.desk{gap:4px}.seat{font-size:9px;padding:4px}.head h1{font-size:22px}.tabs button{padding:9px 10px}}
-.brand-logo{display:block;width:min(62vw,260px);height:auto;margin:0 auto 12px;border-radius:18px;box-shadow:0 8px 26px #0007}.brand-subtitle{font-weight:700;color:#dbe8f7;margin:0 0 8px;font-size:16px}</style><link rel="icon" type="image/svg+xml" href="TATU_logo.svg?v=20261130-tatu4"></head><body><main>
-<header class="head"><img class="brand-logo" src="TATU_logo.svg?v=20261130-tatu4" alt="TATU – Öğretmen Takip Destek Uygulaması logosu"><div class="pill">TATU · Öğretmen takip ve destek</div><h1>TATU</h1><div class="brand-subtitle">Öğretmen Takip Destek Uygulaması</div><div class="clock" id="clock">--:--:--</div><div class="date" id="date"></div><p id="cloud" class="note">Yerel kayıt hazır · Google hesabıyla kişisel bulut eşitlemesi</p></header>
+.brand-logo{display:block;width:min(62vw,260px);height:auto;margin:0 auto 12px;border-radius:18px;box-shadow:0 8px 26px #0007}.brand-subtitle{font-weight:700;color:#dbe8f7;margin:0 0 8px;font-size:16px}
+/* TATU ortak renk teması: V3 ile eşitlendi */
+/* Pastel kavuniçi tema */
+:root{color-scheme:light;--bg:#f8d8bd;--panel:#fff7f0;--line:#e7b995;--muted:#705b4e;--accent:#16865f;--blue:#24558a;--danger:#a33e45}
+body{background:linear-gradient(160deg,#fbe5d2 0%,#f6d2b5 55%,#f2c5a3 100%);color:#263447}
+.head h1,.clock{color:#263447}
+.date,.muted,small,.note,label{color:#705b4e}
+.panel{background:rgba(255,248,241,.94);border-color:#e7b995;box-shadow:0 5px 18px #8d5c3512}
+.tabs{background:#f6d2b5}
+.pill{background:#f0c19d;color:#553a2a}
+input,select,textarea{background:#fffaf5;color:#263447;border-color:#d8ad8c}
+.row{border-color:#e7c7ae}
+td,th{border-color:#d8ad8c}
+th{background:#f0d1b8;color:#493526}
+.seat,.bench,.class-roster,.student-row{background:#fff8f1;border-color:#dfb99c;color:#263447}
+.place-card{background:#fff8f1}
+
+/* Parlement mavisi ve altın sarısı düğme paleti */
+.btn,button{background:#28527a;color:#fff;border:1px solid #1e4265;box-shadow:0 2px 0 #193954}
+.btn.primary{background:#e8bd50;color:#263447;border:1px solid #c99b2f;box-shadow:0 2px 0 #ad8125}
+.btn.secondary{background:#37658d;color:#fff;border:1px solid #28527a}
+.btn.danger{background:#9b4650;color:#fff;border-color:#7c333d}
+.btn.active{outline:3px solid #e8bd50}
+.btn:active,button:active,.btn.is-pressed,button.is-pressed{filter:brightness(1.12);box-shadow:0 0 0 3px #e8bd5077,0 4px 12px #72501c33}
+.btn.tap-flash,button.tap-flash{animation:buttonTapFeedback .32s ease}
+
+/* İç menüler ve işlem düğmeleri: canlı ama uyumlu renkler */
+.tabs{background:#f4cda9;border:1px solid #dfb48e;border-radius:14px;padding:7px;box-shadow:0 3px 12px #80512b18}
+.tabs button{background:#37658d;color:#fff;border:1px solid #28527a;box-shadow:0 2px 0 #1e4265}
+.tabs button.active{background:#e8bd50;color:#263447;border:1px solid #c99b2f;box-shadow:0 2px 0 #ad8125,0 0 0 2px #fff4d6}
+.actions button{background:#37658d;color:#fff;border:1px solid #28527a;box-shadow:0 2px 0 #1e4265}
+.actions button.primary,.actions .btn.primary{background:#e8bd50;color:#263447;border-color:#c99b2f;box-shadow:0 2px 0 #ad8125}
+input[type=checkbox]{accent-color:#d7a52e}
+.filelabel{background:#37658d;color:#fff;border:1px solid #28527a;box-shadow:0 2px 0 #1e4265}
+.panel h2,.panel h3,.panel h4{color:#315b7d}
+.pill{border:1px solid #dfb48e}
+
+/* Alt işlem grupları: parlement mavisi menülerden ayrılan altın sarısı */
+#attendanceList .bulkbar button,
+#studentList .bulkbar button:not(.danger){
+  background:#e8bd50!important;
+  color:#263447!important;
+  border:1px solid #c99b2f!important;
+  box-shadow:0 3px 0 #ad8125!important;
+}
+#attendanceList .bulkbar button.primary{
+  background:#f0c95f!important;
+  color:#263447!important;
+  border-color:#d2a63b!important;
+}
+#attendanceList .bulkbar button:active,
+#attendanceList .bulkbar button.is-pressed{
+  filter:brightness(1.08);
+  box-shadow:0 0 0 3px #e8bd5077,0 2px 0 #ad8125!important;
+}
+
+/* İçerik alanlarındaki alt işlem düğmeleri: açık yeşil */
+main .section button:not(.danger){
+  background:#b9e6c8!important;
+  color:#244b35!important;
+  border:1px solid #83c99d!important;
+  box-shadow:0 3px 0 #78b98f!important;
+}
+main .section button.primary:not(.danger){
+  background:#a8ddb9!important;
+  color:#204631!important;
+  border-color:#78bd91!important;
+}
+main .section button:active,
+main .section button.is-pressed{
+  filter:brightness(1.06);
+  box-shadow:0 0 0 3px #8fd3a777,0 2px 0 #78b98f!important;
+}
+
+/* Atölye/sınıf listesinde açılan alt kartların koyu zeminini açık yeşile çevir */
+.place-card.atolye,
+.bench.place-card.atolye{
+  background:#d8f0df!important;
+  border-color:#91cda2!important;
+  color:#244b35!important;
+}
+.place-card.atolye .row,
+.place-card.atolye b,
+.place-card.atolye small{
+  color:#315b40!important;
+}
+.place-tag.atolye{
+  background:#a9dcb8!important;
+  color:#244b35!important;
+}
+
+/* Sınıf/atölye kayıt kartları: açık deniz mavisi */
+.place-card.atolye,
+.place-card.derslik,
+.place-card.laboratuvar,
+.place-card.diger{
+  background:#c9e3ef!important;
+  border-color:#78b6d2!important;
+  color:#23475b!important;
+}
+.place-card.atolye .row,
+.place-card.atolye b,
+.place-card.atolye small,
+.place-card.derslik .row,
+.place-card.derslik b,
+.place-card.derslik small,
+.place-card.laboratuvar .row,
+.place-card.laboratuvar b,
+.place-card.laboratuvar small,
+.place-card.diger .row,
+.place-card.diger b,
+.place-card.diger small{
+  color:#23475b!important;
+}
+.place-tag.atolye,
+.place-tag.derslik,
+.place-tag.laboratuvar,
+.place-tag.diger{
+  background:#9bcde0!important;
+  color:#23475b!important;
+}
+
+/* TÜM sınıf ve atölye kartları: açık deniz mavisi — türden bağımsız */
+#classList .place-card,
+#classList .place-card.derslik,
+#classList .place-card.atolye,
+#classList .place-card.laboratuvar,
+#classList .place-card.diger{
+  background:#c9e3ef!important;
+  background-color:#c9e3ef!important;
+  border-color:#78b6d2!important;
+  color:#23475b!important;
+}
+#classList .place-card *,
+#classList .place-card .row *,
+#classList .place-card small,
+#classList .place-card b{
+  color:#23475b!important;
+}
+#classList .place-card .place-tag{
+  background:#9bcde0!important;
+  color:#23475b!important;
+}
+
+/* Kart içindeki düğmelerin yazı kontrastını koru */
+#classList .place-card button,
+#classList .place-card button:not(.danger){
+  background:#28527a!important;
+  color:#ffffff!important;
+  border:1px solid #1e4265!important;
+  box-shadow:0 3px 0 #193954!important;
+}
+#classList .place-card button.danger{
+  background:#a94450!important;
+  color:#ffffff!important;
+  border:1px solid #853641!important;
+  box-shadow:0 3px 0 #71303a!important;
+}
+
+/* SINIF VE ATÖLYE KARTLARINDA SİL: KIRMIZI ZEMİN, BEYAZ YAZI */
+#classList .place-card .row button.danger,
+#classList .place-card button.danger,
+#classList button.danger{
+  background:#d9363e!important;
+  background-color:#d9363e!important;
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+  border:2px solid #b5222b!important;
+  box-shadow:0 4px 0 #991d25!important;
+  opacity:1!important;
+  filter:none!important;
+}
+
+/* Haftalık ders kartları: açık pastel tonlar, koyu yazı; işlem düğmeleri korunur */
+#week .lesson-cell{
+  background:#dcecf5!important;
+  background-color:#dcecf5!important;
+  color:#23475b!important;
+  border:1px solid #a8c9dc!important;
+  border-left:5px solid #78b6d2!important;
+}
+#week .lesson-cell.derslik{
+  background:#dcecf5!important;
+  background-color:#dcecf5!important;
+  border-left-color:#68a9d8!important;
+}
+#week .lesson-cell.atolye{
+  background:#f7e8cc!important;
+  background-color:#f7e8cc!important;
+  border-left-color:#d9aa5b!important;
+}
+#week .lesson-cell.laboratuvar{
+  background:#e9e2f5!important;
+  background-color:#e9e2f5!important;
+  border-left-color:#aa91d4!important;
+}
+#week .lesson-cell.diger{
+  background:#dcefe5!important;
+  background-color:#dcefe5!important;
+  border-left-color:#79bd98!important;
+}
+#week .lesson-cell b,
+#week .lesson-cell strong{
+  color:#23475b!important;
+}
+#week .lesson-cell small{
+  color:#587080!important;
+}
+#week .lesson-cell.past{
+  background:#e8edf0!important;
+  background-color:#e8edf0!important;
+  color:#53636d!important;
+}
+#week .lesson-cell.current{
+  background:#c8e2f2!important;
+  background-color:#c8e2f2!important;
+  border:2px solid #5798c7!important;
+  color:#1e4058!important;
+}
+#week .lesson-cell.current b,
+#week .lesson-cell.current strong{
+  color:#1e4058!important;
+}
+
+ .calc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:12px}.calc-key{min-height:58px;font-size:21px;font-weight:750;border-radius:12px}.calc-key[data-calc="="]{background:#1d7655;color:#fff}.calc-key[data-calc="AC"],.calc-key[data-calc="DEL"]{background:#e9eef2;color:#233b4b}@media(max-width:420px){.calc-key{min-height:54px}}\n
+/* Çoklu cihaz uyumu: telefon, tablet ve masaüstü */
+html{min-width:320px;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{min-height:100vh;min-height:100dvh;overscroll-behavior-y:contain}
+main{width:min(100%,1440px);padding-left:clamp(0px,1.2vw,18px);padding-right:clamp(0px,1.2vw,18px)}
+button,.btn,.filelabel{min-height:42px}
+input,select,textarea{font-size:16px;min-height:44px}
+textarea{line-height:1.45}
+.tabs{scrollbar-width:thin;overscroll-behavior-x:contain}
+.tablewrap{max-width:100%;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.tablewrap table{min-width:640px}
+img,canvas,svg,video{max-width:100%;height:auto}
+@media (max-width:560px){
+  body{padding-left:10px;padding-right:10px}
+  main{padding-top:12px;padding-bottom:30px}
+  .panel{padding:12px;border-radius:13px}
+  .tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .tabs button{min-width:0;min-height:46px;font-size:13px;line-height:1.2}
+  .actions{align-items:stretch}
+  .actions button,.bulkbar button{min-height:44px}
+  .row{align-items:flex-start;flex-wrap:wrap}
+  .row>*{min-width:0}
+  .student-row{flex-wrap:wrap}
+  .student-row .attendance-status{flex:0 1 100%;max-width:none}
+  .desk{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .seat{overflow-wrap:anywhere}
+  .tablewrap table{min-width:680px}
+  .head h1{font-size:clamp(19px,5vw,23px)}
+  .clock{font-size:clamp(29px,8vw,36px)}
+}
+@media (min-width:561px) and (max-width:899px){
+  main{width:min(100%,900px);padding-left:14px;padding-right:14px}
+  .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:sticky;top:0;gap:8px}
+  .tabs button{white-space:normal;min-height:48px;line-height:1.2}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .panel{padding:16px}
+  .tablewrap table{min-width:720px}
+}
+@media (min-width:900px){
+  main{width:min(100%,1440px);padding-top:24px}
+  .head h1{font-size:30px}
+  .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;padding:10px;top:0}
+  .tabs button{white-space:normal;min-height:48px;line-height:1.2}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .panel{padding:18px;margin:14px 0}
+  .tablewrap table{min-width:760px}
+  .section .panel{overflow:visible}
+}
+@media (min-width:1200px){
+  .tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .panel{padding:20px}
+}
+@media (hover:none){
+  button:hover,.btn:hover{filter:none}
+  button,.btn{touch-action:manipulation}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+.brand-logo{display:block;width:min(62vw,260px);height:auto;margin:0 auto 12px;border-radius:18px;box-shadow:0 8px 26px #0007}.brand-subtitle{font-weight:700;color:#dbe8f7;margin:0 0 8px;font-size:16px}
+</style><link rel="icon" type="image/svg+xml" href="TATU_logo.svg?v=20261130-tatu5"></head><body><main>
+<header class="head"><img class="brand-logo" src="TATU_logo.svg?v=20261130-tatu5" alt="TATU – Öğretmen Takip Destek Uygulaması logosu"><div class="pill">TATU · Öğretmen takip ve destek</div><h1>TATU</h1><div class="brand-subtitle">Öğretmen Takip Destek Uygulaması</div><div class="clock" id="clock">--:--:--</div><div class="date" id="date"></div><p id="cloud" class="note">Yerel kayıt hazır · Google hesabıyla kişisel bulut eşitlemesi</p></header>
 <nav class="tabs"><button data-tab="home" class="active">Ana sayfa</button><button data-tab="program">Ders programı</button><button data-tab="import">Program aktar</button><button data-tab="classes">Sınıflar</button><button data-tab="students">Öğrenciler</button><button data-tab="tracking">Öğrenci takip</button><button data-tab="room">Oturma düzeni</button><button data-tab="workshop">Atölye</button><button data-tab="settings">Ayarlar</button></nav>
 <section id="home" class="section show"><div class="panel"><div class="pill" id="status">DERS DIŞI ZAMAN</div><h2 id="headline">Ders programınız hazır</h2><p id="detail" class="muted">Dersleri programınıza ekleyin.</p><div id="countdown" class="pill" style="display:inline-block;margin:8px 0">Ders saati bekleniyor</div><div class="actions"><button class="btn primary" id="start">BAŞLAT</button><button class="btn" id="sound">🔊 Ses açık</button></div><p class="note">iPhone'da sesli anons için Safari açık ve etkin kalmalıdır. Ekran kilitliyken zamanında çalışma garanti edilemez.</p></div><div class="panel"><h3>Bugünün programı</h3><div id="today"></div></div><div class="panel"><h3>Ders saatleri</h3><div id="bells"></div></div></section>
 <section id="program" class="section"><div class="panel"><h2>Haftalık ders programı</h2><div class="grid"><div><label>Gün</label><select id="pday"></select></div><div><label>Ders saati</label><select id="pperiod"></select></div><div><label>Sınıf</label><select id="pclass"></select></div><div><label>Ders adı</label><input id="psubject" list="subjectOptions" placeholder="Ders seçin veya kendiniz yazın" autocomplete="off"><datalist id="subjectOptions">
@@ -115,7 +404,7 @@ load();initFirebase();setInterval(tick,1000);renderAll();
 <script>
 // PWA: uygulama kabuğunu çevrimdışı açılabilir tutar; Firebase verileri çevrimiçi eşitlenir.
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=20261130-tatu4').catch(err => console.warn('Service worker kaydı yapılamadı:', err)); });
+  window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js?v=20261130-tatu5').catch(err => console.warn('Service worker kaydı yapılamadı:', err)); });
 }
 </script>
 </body></html>
