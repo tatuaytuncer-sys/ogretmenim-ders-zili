@@ -9,7 +9,7 @@
   "theme_color": "#14243a",
   "icons": [
     {
-      "src": "TATU_icon.png?v=20261130-tatu9",
+      "src": "/ogretmenim-ders-zili/apple-touch-icon.png",
       "sizes": "128x128",
       "type": "image/png",
       "purpose": "any"
