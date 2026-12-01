@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tatu-v3-20261201-tatu26';
+const CACHE_NAME = 'tatu-v3-20261201-tatu27';
 const APP_SHELL = [
   './', './index.html', './manifest.webmanifest?v=20261130-tatu19',
   './TATU_icon.png?v=20261130-tatu19'
