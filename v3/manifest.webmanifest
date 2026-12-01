@@ -9,7 +9,13 @@
   "theme_color": "#14243a",
   "icons": [
     {
-      "src": "./tatu-icon.svg?v=20261201-tatu37",
+      "src": "./apple-touch-icon.png?v=20261201-tatu38",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./tatu-icon.svg?v=20261201-tatu38",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
