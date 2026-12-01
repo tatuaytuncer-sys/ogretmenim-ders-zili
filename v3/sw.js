@@ -1,7 +1,7 @@
-const CACHE_NAME = 'tatu-v3-20261201-tatu38';
+const CACHE_NAME = 'tatu-v3-20261201-tatu39';
 const APP_SHELL = [
-  './', './index.html', './manifest.webmanifest?v=20261201-tatu38',
-  './tatu-icon.svg?v=20261201-tatu38', './apple-touch-icon.png?v=20261201-tatu38'
+  './', './index.html', './manifest.webmanifest?v=20261201-tatu39',
+  './apple-touch-icon.png?v=20261201-tatu39'
 ];
 const EXTERNAL_ASSETS = [
   'https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js',
