@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#174b91"/><stop offset=".55" stop-color="#06408d"/><stop offset="1" stop-color="#00245d"/></linearGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff18a"/><stop offset=".28" stop-color="#ffda24"/><stop offset=".7" stop-color="#d98b00"/><stop offset="1" stop-color="#fff0a0"/></linearGradient>
+ <linearGradient id="silver" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".3" stop-color="#c8d4e2"/><stop offset=".55" stop-color="#fff"/><stop offset=".82" stop-color="#73849a"/><stop offset="1" stop-color="#eef4fa"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="5"/><feOffset dy="6"/><feComponentTransfer><feFuncA type="linear" slope=".8"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect x="8" y="8" width="496" height="496" rx="54" fill="url(#bg)" stroke="url(#gold)" stroke-width="10"/>
+<rect x="19" y="19" width="474" height="474" rx="45" fill="none" stroke="#fff0a0" stroke-width="2"/>
+<!-- Turkish flag -->
+<path d="M104 120 Q190 46 286 84 Q359 111 414 82 L414 137 Q326 166 255 139 Q177 112 104 157Z" fill="#e10d20" stroke="#ffb4b4" stroke-width="2"/>
+<circle cx="224" cy="113" r="32" fill="#fff"/><circle cx="236" cy="105" r="27" fill="#e10d20"/>
+<path d="M269 89 L277 108 L298 109 L282 122 L288 143 L269 131 L251 143 L257 122 L241 109 L262 108Z" fill="#fff"/>
+<path d="M105 166 Q250 189 414 149" fill="none" stroke="url(#gold)" stroke-width="6"/>
+<!-- TATU embossed -->
+<text x="256" y="272" text-anchor="middle" font-family="Arial, sans-serif" font-size="112" font-weight="900" letter-spacing="-5" fill="#26384e" stroke="#071a38" stroke-width="13" paint-order="stroke" filter="url(#shadow)">TATU</text>
+<text x="256" y="263" text-anchor="middle" font-family="Arial, sans-serif" font-size="112" font-weight="900" letter-spacing="-5" fill="url(#silver)" stroke="#fff" stroke-width="2" paint-order="stroke">TATU</text>
+<!-- open book -->
+<path d="M171 291 Q214 271 255 300 Q297 271 341 291 L341 327 Q297 307 255 337 Q213 307 171 327Z" fill="url(#gold)" stroke="#fff0a0" stroke-width="3"/>
+<path d="M255 300 V337 M178 300 Q218 289 249 311 M333 300 Q292 289 262 311" fill="none" stroke="#fff" stroke-width="3"/>
+<text x="256" y="368" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="800" fill="#fff">ÖĞRETMEN TAKİP VE</text>
+<text x="256" y="398" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="800" fill="#fff">DESTEK SİSTEMİ</text>
+<path d="M105 414 H207 M305 414 H407" stroke="url(#gold)" stroke-width="7"/>
+<!-- machine icons bottom -->
+<g fill="none" stroke="url(#silver)" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M64 457 H185 M80 448 V427 H132 V443 H166 V456 M88 427 V418 H145 V427 M132 438 H162"/>
+ <path d="M224 421 H288 V432 H224Z M238 432 V451 H274 V432 M256 451 V466 M231 466 H281"/>
+ <rect x="332" y="420" width="111" height="59" rx="6"/><path d="M388 479 V489 M360 490 H416"/>
+</g>
+<path d="M368 449 L387 435 L407 449 L387 464Z M368 449 V467 L387 481 L407 467 V449 M387 464 V481" fill="none" stroke="#fff" stroke-width="3"/>
+<path d="M207 477 H305" stroke="url(#gold)" stroke-width="5"/>
+</svg>
